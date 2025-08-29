@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AC Repair & Services - Jaheer Khan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    /* Hero Slideshow */
+    header {
+      position: relative;
+      height: 550px;
+      overflow: hidden;
+      text-align: center;
+      color: white;
+    }
+    .slideshow {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      animation: slide 18s infinite;
+    }
+    .slideshow img {
+      min-width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    @keyframes slide {
+      0%, 20% { transform: translateX(0); }
+      33%, 53% { transform: translateX(-100%); }
+      66%, 86% { transform: translateX(-200%); }
+      100% { transform: translateX(0); }
+    }
+    header .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ✅ Chhota logo text top-left */
+    .logo {
+      position: absolute;
+      top: 20px; left: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      background: linear-gradient(45deg, #00f2ff, #ff00c8, #ff8c00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: float 3s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      from { transform: translateY(0); opacity: 0.9; }
+      to { transform: translateY(-6px); opacity: 1; }
+    }
+
+    header p {
+      font-size: 1.6rem;
+      margin-top: 10px;
+      animation: fadeIn 3s ease-in-out;
+    }
+    header .cta-btn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #ff0080;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+    header .cta-btn:hover {
+      background: #ff4db8;
+      transform: scale(1.05);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    nav {
+      background: #004466;
+      padding: 12px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 50px 20px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 25px;
+    }
+    .service-box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .service-box:hover { transform: translateY(-10px); }
+    .service-box img {
+      max-width: 100%;
+      height: 160px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .service-box button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #0072ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .service-box button:hover { background: #0044aa; }
+
+    /* Features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .feature-box {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    .feature-box:hover { transform: scale(1.05); }
+    .feature-box h3 { margin-bottom: 10px; }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      max-width: 90%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      position: relative;
+    }
+    .modal-content h2 { margin-bottom: 20px; }
+    .modal-content input,
+    .modal-content textarea,
+    .modal-content select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    .modal-content button {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #0072ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .modal-content button:hover { background: #0044aa; }
+    .close-btn {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+      color: #333;
+    }
+
+    footer {
+      background: #004466;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+    }
+    footer p { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <header>
+    <div class="slideshow">
+      <img src="https://img.freepik.com/free-photo/technician-repairing-air-conditioner_23-2149339446.jpg" alt="AC Repair">
+      <img src="https://img.freepik.com/free-photo/man-cleaning-air-conditioner_23-2149339449.jpg" alt="AC Cleaning">
+      <img src="https://img.freepik.com/free-photo/man-installing-air-conditioner-home_23-2149339450.jpg" alt="AC Installation">
+    </div>
+    <div class="overlay">
+      <!-- ✅ Chhota logo -->
+      <div class="logo">❄️ Jaheer Khan</div>
+      <p>Reliable • Affordable • Professional</p>
+      <button class="cta-btn" onclick="openModal('General Service')">Book Your Service</button>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#features">Why Choose Us</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- SERVICES -->
+  <div class="container" id="services">
+    <h2 style="text-align:center; margin-bottom:20px;">Our Services</h2>
+    <div class="services">
+      <div class="service-box">
+        <img src="https://img.freepik.com/free-photo/man-installing-air-conditioner-home_23-2149339450.jpg" alt="AC Installation">
+        <h3>AC Installation</h3>
+        <p>Quick and professional AC installation for homes and offices.</p>
+        <button onclick="openModal('AC Installation')">Book Now</button>
+      </div>
+      <div class="service-box">
+        <img src="https://img.freepik.com/free-photo/technician-repairing-air-conditioner_23-2149339446.jpg" alt="AC Repair">
+        <h3>AC Repair</h3>
+        <p>Affordable AC repair service with 100% satisfaction guarantee.</p>
+        <button onclick="openModal('AC Repair')">Book Now</button>
+      </div>
+      <div class="service-box">
+        <img src="https://img.freepik.com/free-photo/man-cleaning-air-conditioner_23-2149339449.jpg" alt="AC Cleaning">
+        <h3>AC Cleaning</h3>
+        <p>Deep cleaning service for better cooling and efficiency.</p>
+        <button onclick="openModal('AC Cleaning')">Book Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="container" id="features">
+    <h2 style="text-align:center; margin-bottom:20px;">Why Choose Us</h2>
+    <div class="features">
+      <div class="feature-box">
+        <h3>⚡ Quick Service</h3>
+        <p>Same-day AC installation and repair at your doorstep.</p>
+      </div>
+      <div class="feature-box">
+        <h3>💰 Affordable Pricing</h3>
+        <p>Transparent pricing with no hidden charges.</p>
+      </div>
+      <div class="feature-box">
+        <h3>🛠️ Expert Technicians</h3>
+        <p>Skilled and certified professionals with years of experience.</p>
+      </div>
+      <div class="feature-box">
+        <h3>✅ Customer Satisfaction</h3>
+        <p>Thousands of happy customers across Haryana.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="bookingModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2>📋 Book Your Service</h2>
+      <form onsubmit="sendRequest(event)">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+        <input type="email" id="email" placeholder="Email Address" required>
+        <select id="serviceSelect" required>
+          <option value="">Select Service</option>
+          <option>AC Installation</option>
+          <option>AC Repair</option>
+          <option>AC Cleaning</option>
+          <option>General Service</option>
+        </select>
+        <textarea id="address" placeholder="Your Address" rows="4" required></textarea>
+        <button type="submit">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <p>📍 Address: Main Road, SOHNA Mewat, Haryana</p>
+    <p>📞 Phone: +91 83979339707</p>
+    <p>© 2025 AC Services by Jaheer Khan. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // grab modal element
+    let modal = document.getElementById("bookingModal");
+    let serviceSelect = document.getElementById("serviceSelect");
+
+    // Ensure modal stays hidden on initial page load
+    document.addEventListener('DOMContentLoaded', function() {
+      if (modal) {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    function openModal(service) {
+      if (!modal) return;
+      modal.style.display = "flex";
+      modal.setAttribute('aria-hidden', 'false');
+      if (serviceSelect && service) serviceSelect.value = service;
+    }
+    function closeModal() {
+      if (!modal) return;
+      modal.style.display = "none";
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    // close modal when clicking outside content
+    window.onclick = function(event) {
+      if (event.target == modal) { closeModal(); }
+    }
+
+    function sendRequest(event) {
+      event.preventDefault();
+      let name = document.getElementById("name").value;
+      let phone = document.getElementById("phone").value;
+      let email = document.getElementById("email").value;
+      let service = document.getElementById("serviceSelect").value;
+      let address = document.getElementById("address").value;
+
+      let message = `New Service Request:%0A------------------%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A✉️ Email: ${email}%0A🛠️ Service: ${service}%0A🏠 Address: ${address}`;
+
+      // ✅ WhatsApp
+      let whatsappURL = `https://wa.me/918397939707?text=${message}`;
+      window.open(whatsappURL, "_blank");
+
+      // ✅ Email
+      let subject = "New AC Service Request";
+      let body = `New Service Request:\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nService: ${service}\nAddress: ${address}`;
+      let mailURL = `mailto:aakiladbar@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(mailURL, "_blank");
+    }
+  </script>
+</body>
+</html>
